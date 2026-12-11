@@ -7,6 +7,8 @@
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/image-lightbox.css" | relURL }}">
+  <script src="{{ "js/image-lightbox.js" | relURL }}" defer></script>
   {{ with .OutputFormats.Get "rss" }}
   <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">
   {{ end }}
@@ -28,5 +30,13 @@
       {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS feed</a>{{ end }}
     {{ end }}
   </footer>
+  <dialog class="image-lightbox" aria-label="Enlarged image">
+    <button class="image-lightbox-control image-lightbox-close" type="button" aria-label="Close image" autofocus>×</button>
+    <div class="image-lightbox-navigation" role="group" aria-label="Image navigation" hidden>
+      <button class="image-lightbox-control image-lightbox-previous" type="button" aria-label="Previous image">←</button>
+      <span class="image-lightbox-position" role="status"></span>
+      <button class="image-lightbox-control image-lightbox-next" type="button" aria-label="Next image">→</button>
+    </div>
+  </dialog>
 </body>
 </html>
