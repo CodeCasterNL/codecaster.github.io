@@ -1,6 +1,6 @@
 ---
 title: LSC (Action) Smart Plugs
-date: '2026-12-11'
+date: '2026-12-11T13:37:00+01:00'
 draft: false
 description: ET no phone home.
 ---
