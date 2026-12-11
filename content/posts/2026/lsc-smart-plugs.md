@@ -17,11 +17,11 @@ This 3202087 v2 is not exploitable through tuya-cloudcutter, so it can only be p
 
 Getting the chip info using [LibreTiny's ltchiptool](https://github.com/libretiny-eu/ltchiptool/):
 
-![alt text](../../../images/2026/lsc-smart-plugs/ltchiptool-output.png)
+![ltchiptool chip info](../../../images/2026/lsc-smart-plugs/ltchiptool-output.png)
 
 Finally, built and flashed ESPHome:
 
-![alt text](../../../images/2026/lsc-smart-plugs/esphome.png)
+![ESPHome screenshot](../../../images/2026/lsc-smart-plugs/esphome.png)
 
 The YAML for building the firmware:
 
