@@ -31,13 +31,15 @@ main img[src] {
 }
 
 .image-lightbox {
+  position: fixed;
   box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: calc(100% - 2rem);
-  block-size: calc(100vh - 3rem);
-  block-size: calc(100svh - 3rem);
-  inset-block: 1.5rem auto;
-  margin-block: 0;
+  block-size: calc(100vh - 1rem);
+  block-size: calc(100svh - 1rem);
+  max-block-size: calc(100% - 1rem);
+  inset: 0.5rem 0 auto;
+  margin: 0 auto;
   padding: 0.25rem;
   border: 0;
   background: transparent;
@@ -48,7 +50,7 @@ main img[src] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  place-items: center;
+  place-items: start center;
   gap: 0.5rem;
 }
 
@@ -86,6 +88,20 @@ main img[src] {
   justify-self: end;
 }
 
+.image-lightbox-footer {
+  display: grid;
+  min-inline-size: 0;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.image-lightbox-title {
+  max-block-size: 4.5rem;
+  margin: 0;
+  overflow: auto;
+  text-align: center;
+}
+
 .image-lightbox-navigation:not([hidden]) {
   display: flex;
   align-items: center;
@@ -93,7 +109,8 @@ main img[src] {
 }
 
 .image-lightbox-position {
-  min-inline-size: 4.5rem;
+  inline-size: 4.5rem;
+  line-height: 1.25;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }

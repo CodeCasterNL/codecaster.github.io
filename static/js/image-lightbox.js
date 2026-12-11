@@ -4,18 +4,21 @@ const images = [...document.querySelectorAll("main img[src]")]
 
 if (images.length > 0 && typeof lightbox.showModal === "function") {
   const enlargedImage = new Image();
+  const title = lightbox.querySelector(".image-lightbox-title");
   const closeButton = lightbox.querySelector(".image-lightbox-close");
   const navigation = lightbox.querySelector(".image-lightbox-navigation");
   const position = lightbox.querySelector(".image-lightbox-position");
   let currentIndex = 0;
   enlargedImage.draggable = false;
-  navigation.before(enlargedImage);
+  closeButton.after(enlargedImage);
 
   function showImage(index) {
     currentIndex = (index + images.length) % images.length;
     const image = images[currentIndex];
     enlargedImage.alt = image.alt;
     enlargedImage.src = image.currentSrc || image.src;
+    title.textContent = image.alt;
+    title.hidden = !image.alt.trim();
     position.textContent = `${currentIndex + 1} of ${images.length}`;
   }
 
