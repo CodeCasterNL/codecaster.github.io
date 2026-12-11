@@ -21,7 +21,9 @@
 }
 
 body {
-  max-inline-size: 46rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 128rem;
   min-block-size: 100vh;
   display: flex;
   flex-direction: column;
@@ -78,7 +80,7 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.35rem, 8vw, 4.5rem);
+  font-size: clamp(2.35rem, 8vw, 2.5rem);
   letter-spacing: -0.045em;
 }
 
