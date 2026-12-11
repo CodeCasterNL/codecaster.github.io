@@ -1,6 +1,6 @@
 ---
 title: Blogging in 2026
-date: '2026-12-11'
+date: '2026-12-10'
 draft: false
 description: A new beginning.
 ---
