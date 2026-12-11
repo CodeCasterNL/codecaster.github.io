@@ -36,6 +36,8 @@ main img[src] {
   max-inline-size: calc(100% - 2rem);
   block-size: calc(100vh - 3rem);
   block-size: calc(100svh - 3rem);
+  inset-block: 1.5rem auto;
+  margin-block: 0;
   padding: 0.25rem;
   border: 0;
   background: transparent;

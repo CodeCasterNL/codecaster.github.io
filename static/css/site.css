@@ -25,6 +25,7 @@ body {
   inline-size: 100%;
   max-inline-size: 128rem;
   min-block-size: 100vh;
+  min-block-size: 100svh;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
