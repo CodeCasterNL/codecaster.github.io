@@ -114,3 +114,18 @@ main img[src] {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+@media (max-width: 48rem), (pointer: coarse) {
+  .image-lightbox {
+    block-size: min(calc(100vh - 2rem), calc(75vw + 8rem));
+    block-size: min(
+      calc(var(--lightbox-viewport-height, 100svh) - 2rem),
+      calc(100svh - 2rem),
+      calc(75vw + 8rem)
+    );
+  }
+
+  .image-lightbox img {
+    align-self: end;
+  }
+}

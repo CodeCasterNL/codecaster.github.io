@@ -8,9 +8,16 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
   const closeButton = lightbox.querySelector(".image-lightbox-close");
   const navigation = lightbox.querySelector(".image-lightbox-navigation");
   const position = lightbox.querySelector(".image-lightbox-position");
+  const viewport = window.visualViewport;
   let currentIndex = 0;
   enlargedImage.draggable = false;
   closeButton.after(enlargedImage);
+
+  function fitToViewport() {
+    if (viewport?.scale === 1) {
+      lightbox.style.setProperty("--lightbox-viewport-height", `${viewport.height}px`);
+    }
+  }
 
   function showImage(index) {
     currentIndex = (index + images.length) % images.length;
@@ -35,6 +42,7 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
     trigger.addEventListener("click", () => {
       showImage(index);
       trigger.focus({ preventScroll: true });
+      fitToViewport();
       lightbox.showModal();
     });
   }
@@ -76,6 +84,10 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
       showImage(currentIndex + (horizontalDistance < 0 ? 1 : -1));
     });
   }
+
+  viewport?.addEventListener("resize", () => {
+    if (lightbox.open) fitToViewport();
+  });
 
   closeButton.addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", (event) => {
