@@ -31,11 +31,23 @@ main img[src] {
 }
 
 .image-lightbox {
+  box-sizing: border-box;
+  inline-size: 100%;
   max-inline-size: calc(100% - 2rem);
-  padding: 0;
+  block-size: calc(100vh - 3rem);
+  block-size: calc(100svh - 3rem);
+  padding: 0.25rem;
   border: 0;
   background: transparent;
   color: white;
+}
+
+.image-lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  place-items: center;
+  gap: 0.5rem;
 }
 
 .image-lightbox::backdrop {
@@ -45,8 +57,9 @@ main img[src] {
 .image-lightbox img {
   display: block;
   max-inline-size: 100%;
-  max-block-size: calc(100dvh - 8rem);
+  max-block-size: 100%;
   object-fit: contain;
+  touch-action: pan-y pinch-zoom;
 }
 
 .image-lightbox-control {
@@ -68,20 +81,13 @@ main img[src] {
 }
 
 .image-lightbox-close {
-  position: fixed;
-  inset-block-start: 1rem;
-  inset-inline-end: 1rem;
+  justify-self: end;
 }
 
 .image-lightbox-navigation:not([hidden]) {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 1rem;
-  inline-size: max-content;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-inline: auto;
 }
 
 .image-lightbox-position {

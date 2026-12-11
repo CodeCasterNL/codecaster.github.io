@@ -8,6 +8,7 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
   const navigation = lightbox.querySelector(".image-lightbox-navigation");
   const position = lightbox.querySelector(".image-lightbox-position");
   let currentIndex = 0;
+  enlargedImage.draggable = false;
   navigation.before(enlargedImage);
 
   function showImage(index) {
@@ -36,6 +37,8 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
   }
 
   if (images.length > 1) {
+    let swipeStart = null;
+
     navigation.hidden = false;
     navigation.querySelector(".image-lightbox-previous").addEventListener("click", () => showImage(currentIndex - 1));
     navigation.querySelector(".image-lightbox-next").addEventListener("click", () => showImage(currentIndex + 1));
@@ -45,6 +48,29 @@ if (images.length > 0 && typeof lightbox.showModal === "function") {
 
       event.preventDefault();
       showImage(currentIndex + (event.key === "ArrowLeft" ? -1 : 1));
+    });
+
+    enlargedImage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch") return;
+
+      swipeStart = event.isPrimary
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+        : null;
+    });
+
+    enlargedImage.addEventListener("pointercancel", () => {
+      swipeStart = null;
+    });
+
+    enlargedImage.addEventListener("pointerup", (event) => {
+      if (swipeStart?.id !== event.pointerId) return;
+
+      const horizontalDistance = event.clientX - swipeStart.x;
+      const verticalDistance = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(horizontalDistance) < 40 || Math.abs(horizontalDistance) <= Math.abs(verticalDistance)) return;
+
+      showImage(currentIndex + (horizontalDistance < 0 ? 1 : -1));
     });
   }
 
