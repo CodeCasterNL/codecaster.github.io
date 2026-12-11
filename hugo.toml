@@ -3,6 +3,14 @@ locale = 'en'
 title = 'CodeCaster.nl'
 disableKinds = ['taxonomy', 'term']
 
+[[module.mounts]]
+source = 'static/css'
+target = 'assets/css'
+
+[[module.mounts]]
+source = 'static/js'
+target = 'assets/js'
+
 [[menus.main]]
 name = 'Posts'
 pageRef = '/posts'
