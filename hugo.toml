@@ -1,0 +1,14 @@
+baseURL = 'https://codecaster.nl/'
+locale = 'en'
+title = 'CodeCaster.nl'
+disableKinds = ['taxonomy', 'term']
+
+[[menus.main]]
+name = 'Posts'
+pageRef = '/posts'
+weight = 10
+
+[[menus.main]]
+name = 'About'
+pageRef = '/about'
+weight = 20

@@ -1,0 +1,142 @@
+:root {
+  color-scheme: light dark;
+  --background: #f8fafc;
+  --text: #172033;
+  --muted: #475569;
+  --accent: #174caf;
+  --border: #cbd5e1;
+  --surface: #eef2f8;
+  font-family: system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101725;
+    --text: #e8edf5;
+    --muted: #a7b5ca;
+    --accent: #9cbeff;
+    --border: #38455b;
+    --surface: #1b2537;
+  }
+}
+
+body {
+  max-inline-size: 46rem;
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+main {
+  flex: 1;
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+}
+
+h1,
+h2,
+h3 {
+  margin-block: 0 0.6em;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 8vw, 4.5rem);
+  letter-spacing: -0.045em;
+}
+
+.intro {
+  margin-block-end: 3rem;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list li {
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.post-title {
+  display: block;
+  margin-block: 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.post-list p {
+  margin: 0;
+}
+
+.post-date,
+.post-list time,
+.site-footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.prose :is(h2, h3) {
+  margin-block-start: 1.6em;
+}
+
+.prose img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.prose pre {
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 0.35rem;
+  background: var(--surface);
+}
+
+.site-footer {
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--border);
+}

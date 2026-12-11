@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ with .RegularPages }}
+    {{ partial "post-list.html" . }}
+  {{ else }}
+    <p>No posts yet.</p>
+  {{ end }}
+{{ end }}

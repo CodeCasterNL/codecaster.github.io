@@ -1,0 +1,40 @@
+media:
+  input: static/uploads
+  output: /uploads
+settings:
+  content:
+    merge: true
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: content/posts
+    exclude: [_index.md]
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - { name: draft, label: Draft, type: boolean, default: true }
+      - { name: description, label: Description, type: text }
+      - { name: body, label: Body, type: rich-text }
+  - name: home
+    label: Home
+    type: file
+    path: content/_index.md
+    operations: false
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: body, label: Body, type: rich-text }
+  - name: about
+    label: About
+    type: file
+    path: content/about.md
+    operations: false
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: body, label: Body, type: rich-text }

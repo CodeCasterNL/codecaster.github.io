@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <header class="intro">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </header>
+  {{ with .Site.GetPage "/posts" }}
+    {{ with .RegularPages }}
+    <section aria-labelledby="latest-posts">
+      <h2 id="latest-posts">Latest posts</h2>
+      {{ partial "post-list.html" (first 5 .) }}
+    </section>
+    {{ end }}
+  {{ end }}
+{{ end }}
