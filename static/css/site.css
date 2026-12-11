@@ -115,6 +115,10 @@ h1 {
   margin: 0;
 }
 
+.post-description {
+  font-style: italic;
+}
+
 .post-date,
 .post-list time,
 .site-footer {
