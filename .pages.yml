@@ -22,6 +22,7 @@ content:
           format: "yyyy-MM-dd'T'HH:mm:ssXXX"
       - { name: draft, label: Draft, type: boolean, default: true }
       - { name: description, label: Description, type: text }
+      - { name: tags, label: Tags, type: string, list: true }
       - { name: body, label: Body, type: rich-text }
   - name: home
     label: Home

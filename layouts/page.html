@@ -5,8 +5,14 @@
     <p class="post-description">{{ .Description }}</p>
     {{ end }}
     {{ with .Date }}
-    <p class="post-date"><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 January 2006" }}</time></p>
+    <p class="post-date"><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 January 2006" }}</time>
     {{ end }}
+    {{ with .GetTerms "tags" }}
+    <span class="post-tags">
+      - tags: {{ range $index, $tag := . }}{{ if $index }}, {{ end }}[<a href="{{ $tag.RelPermalink }}" rel="tag">{{ $tag.LinkTitle }}</a>]{{ end }}
+    </span>
+    {{ end }}
+    </p>
     <div class="prose">{{ .Content }}</div>
   </article>
 {{ end }}

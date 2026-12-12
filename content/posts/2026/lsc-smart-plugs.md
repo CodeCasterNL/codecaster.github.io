@@ -3,6 +3,7 @@ title: LSC Smart Plugs sold by Action
 date: '2026-12-11T13:37:00+01:00'
 draft: false
 description: ET no phone home.
+tags: [ESPHome, Smart Home]
 ---
 
 Bought a [€ 6,49 plug at the Action](https://www.action.com/nl-nl/p/3202087/lsc-smart-connect-slimme-stekker/), flashed it with ESPHome. They're € 4,99 this week, might buy some more.

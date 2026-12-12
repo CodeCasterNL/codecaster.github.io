@@ -121,6 +121,7 @@ h1 {
 }
 
 .post-date,
+.post-tags,
 .post-list time,
 .site-footer {
   color: var(--muted);
