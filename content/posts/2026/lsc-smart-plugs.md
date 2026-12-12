@@ -1,5 +1,5 @@
 ---
-title: LSC (Action) Smart Plugs
+title: LSC Smart Plugs sold by Action
 date: '2026-12-11T13:37:00+01:00'
 draft: false
 description: ET no phone home.
@@ -9,7 +9,7 @@ Bought a [€ 6,49 plug at the Action](https://www.action.com/nl-nl/p/3202087/ls
 
 ![The box](../../../images/2026/lsc-smart-plugs/product-info-box.webp) ![The plug](../../../images/2026/lsc-smart-plugs/product-info-plug.webp)
 
-This 3202087 v2 is not exploitable through tuya-cloudcutter, so it can only be physically flashed. Heat up the soldering iron... Opening it up doesn't take much effort. It's a BK7328 chip.
+This 3202087 v2 is not exploitable through tuya-cloudcutter, so it can only be physically flashed. Heat up the soldering iron... Opening it up doesn't take much effort. It's a BK7238 chip.
 
 ![The plug, opened](../../../images/2026/lsc-smart-plugs/opened.jpg)
 
