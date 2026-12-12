@@ -137,6 +137,15 @@ h1 {
   block-size: auto;
 }
 
+.prose table {
+  border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+}
+
 .prose pre {
   padding: 1rem;
   overflow-x: auto;
